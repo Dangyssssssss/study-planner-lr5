@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: danila-study-planner:1.0.0
+    container_name: danila-study-planner
+    ports:
+      - "8080:8080"
+    restart: unless-stopped

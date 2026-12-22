@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="hero">
+            <p class="eyebrow">PERSONAL STUDY DASHBOARD</p>
+            <h1>Учебный план</h1>
+            <p>Список задач и контроль учебного прогресса.</p>
+        </header>
+
+        <section class="stats">
+            <article class="stat-card">
+                <span>Всего задач</span>
+                <strong>{{ stats.total }}</strong>
+            </article>
+            <article class="stat-card">
+                <span>Выполнено</span>
+                <strong>{{ stats.completed }}</strong>
+            </article>
+            <article class="stat-card">
+                <span>Осталось</span>
+                <strong>{{ stats.pending }}</strong>
+            </article>
+        </section>
+
+        <section class="progress-card">
+            <div class="progress-label">
+                <span>Общий прогресс</span>
+                <strong>{{ stats.progress }}%</strong>
+            </div>
+            <div class="progress-track">
+                <div class="progress-value"
+                     style="width: {{ stats.progress }}%"></div>
+            </div>
+        </section>
+
+        <section class="tasks-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TASKS</p>
+                    <h2>Список задач</h2>
+                </div>
+                <nav class="filters">
+                    <a class="{{ 'active' if status == 'all' else '' }}"
+                       href="{{ url_for('index', status='all') }}">Все</a>
+                    <a class="{{ 'active' if status == 'done' else '' }}"
+                       href="{{ url_for('index', status='done') }}">Выполненные</a>
+                    <a class="{{ 'active' if status == 'pending' else '' }}"
+                       href="{{ url_for('index', status='pending') }}">В работе</a>
+                </nav>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Задача</th>
+                            <th>Предмет</th>
+                            <th>Срок</th>
+                            <th>Приоритет</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for task in tasks %}
+                        <tr>
+                            <td class="task-title">{{ task.title }}</td>
+                            <td>{{ task.subject }}</td>
+                            <td>{{ task.deadline }}</td>
+                            <td>{{ task.priority }}</td>
+                            <td>
+                                {% if task.done %}
+                                <span class="status done">Выполнено</span>
+                                {% else %}
+                                <span class="status pending">В работе</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="empty">
+                                Нет задач для выбранного фильтра.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            Учебный проект Flask • Docker • ЛР №5
+        </footer>
+    </main>
+</body>
+</html>
